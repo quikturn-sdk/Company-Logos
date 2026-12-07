@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://docs.coderabbit.ai/schema/schema.v3.json
+version: 3
+language: en-US
+reviews:
+  behavior:
+    profile: chill
+    path_filters:
+    - '!pnpm-lock.yaml'
+    - '!package-lock.json'
+    - '!CHANGELOG.md'
+    - '!dist/**'
+    - '!coverage/**'
+    - '!**/__snapshots__/**'
+    auto_approvals:
+      enabled: false
+      min_blocking_severity: major
+      approve_on_skipped_review: false
+      max_merge_risk: low
+      allow_author_approval: false
+      max_security_risk: low
+    merge_risk_instructions: 'High merge risk: breaking changes to public SDK methods, exported types, attribution verification
+      logic, or package.json exports/entrypoints.'
+    security_risk_instructions: 'High security risk: leaking API keys in URLs/logs; unsafe URL construction or SSRF; broken
+      attribution signature/token verification; supply-chain dependency issues.'
+    code_guidelines:
+      enabled: true
+      filePatterns:
+      - CLAUDE.md
+      - engineering-knowledge:AGENTS.md
+    multi_repo_analysis:
+      automatic_linking_mode: disabled
+      linked_repositories:
+      - repository: Quikturn-PowerPoint-Add-In/APIaaS-CF-Workers
+        instructions: Cloudflare Logo APIaaS worker targeted by Logo-SDK.
+    status:
+      progress_updates: true
+      fail_on_error: false
+  auto_review:
+    enabled: true
+    incremental_review: true
+    pause_after_reviewed_commits: 5
+    drafts: false
+  output:
+    review_info: true
+    review_details: true
+    summary:
+      placement: description
+      placeholder: '@coderabbitai summary'
+      instructions: 'Keep the summary concise (3-5 bullets). Call out any database or schema migrations, auth/billing changes,
+        CDN/Worker contract changes, Office manifest changes, or breaking API changes. Preserve existing PR template headings
+        (## Summary, ## Linked Work Item, ## Validation).'
+    walkthrough:
+      collapse: true
+      review_status: true
+      changed_files_summary: true
+      related_issues: true
+      related_prs: true
+    chat:
+      allow_non_org_members: false
+    metadata:
+      labels:
+        mode: suggest
+        instructions:
+        - label: bug
+          instructions: Apply when the PR fixes a defect, regression, or error handling bug.
+        - label: feature
+          instructions: Apply when the PR introduces new user-facing or API functionality.
+        - label: chore
+          instructions: Apply for maintenance, dependency updates, refactoring, or tooling changes.
+        - label: security
+          instructions: Apply when the PR touches authentication, authorization, secrets, CORS/CSP, or fixes a vulnerability.
+        - label: ci
+          instructions: Apply when the PR modifies GitHub Actions workflows, build scripts, or release automation.
+        - label: docs
+          instructions: Apply when the PR primarily updates documentation, READMEs, or runbooks.
+      reviewers:
+        mode: 'off'
+  tools:
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    shellcheck:
+      enabled: true
+    yamllint:
+      enabled: true
+    osvScanner:
+      enabled: true
+    semgrep:
+      enabled: true
+    github-checks:
+      enabled: true
+    eslint:
+      enabled: false
+    biome:
+      enabled: false
+    oxc:
+      enabled: false
+    markdownlint:
+      enabled: false
+fun:
+  tone_instructions: Be direct, concise, and technical like a principal engineer. No filler or pleasantries. Always cite exact
+    file/line, explain the concrete failure mode, and provide a minimal fix.
+  in_progress_fortune: false
+  art: false
